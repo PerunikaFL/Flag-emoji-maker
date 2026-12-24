@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flag Emoji Maker</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#161514">
+<style>
+:root{
+  --bg:#f4f1ec; --panel:#ffffff; --ink:#1d1b19; --muted:#6f6a63; --line:#e2ddd5;
+  --accent:#c8402f; --accent-ink:#ffffff; --check1:#ffffff; --check2:#ebe7e1;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161514; --panel:#201f1d; --ink:#f1ede7; --muted:#9c968e; --line:#34312d;
+    --accent:#ff6a52; --accent-ink:#1a0d0a; --check1:#2a2826; --check2:#232120;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0 0 24px}
+.drop{display:block;border:2px dashed var(--line);border-radius:16px;padding:36px 16px;text-align:center;
+  background:var(--panel);cursor:pointer;transition:border-color .15s}
+.drop:hover,.drop.over{border-color:var(--accent)}
+.drop strong{display:block;font-size:17px}
+.drop span{color:var(--muted);font-size:14px}
+.drop input{display:none}
+.err{color:var(--accent);margin:10px 0 0;min-height:1.5em;font-size:14px}
+#work{display:none;margin-top:16px}
+#work.on{display:block}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:24px 0 10px}
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px 8px 10px;
+  cursor:pointer;text-align:center;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;gap:8px}
+.card .thumb{height:96px;display:flex;align-items:center;justify-content:center;width:100%}
+.card canvas{max-width:100%;max-height:96px;width:auto;height:auto}
+.card .name{font-weight:600;font-size:14px;line-height:1.2}
+.card .hint{font-size:12px;color:var(--muted);line-height:1.2}
+.card[aria-pressed="true"]{border-color:var(--accent)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}
+@media (max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+.big{border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;align-items:center;justify-content:center;
+  min-height:300px;background-color:var(--check1);
+  background-image:conic-gradient(var(--check1) 25%,var(--check2) 0 50%,var(--check1) 0 75%,var(--check2) 0);
+  background-size:20px 20px}
+.big canvas{max-width:100%;max-height:440px;width:auto;height:auto}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 14px;cursor:pointer;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:default}
+.info{font-size:13px;color:var(--muted);line-height:1.45}
+.inline{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.inline p{margin:0;color:var(--ink)}
+.inline img{vertical-align:middle}
+[hidden]{display:none!important}
+input[type=range]{width:100%;accent-color:var(--accent);margin:4px 0 0}
+label.chk{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+label.chk input{width:16px;height:16px;accent-color:var(--accent);margin:0}
+.toast{font-size:13px;color:var(--accent);min-height:1.2em}
+.priv{margin-top:28px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Flag Emoji Maker</h1>
+  <p class="sub">Drop in any flag image, pick a style, save it as a PNG. The shape of your flag is never squashed, and only the round badge style trims it.</p>
+
+  <label class="drop" id="drop">
+    <input type="file" id="file" accept="image/*">
+    <strong>Drop an image here, click to choose, or paste one</strong>
+    <span>PNG, JPG, WebP, GIF or SVG. Odd-shaped flag, like Nepal's? Use a PNG or SVG with a see-through background and the shape is kept.</span>
+  </label>
+  <p class="err" id="err"></p>
+
+  <section id="work">
+    <h2>Style</h2>
+    <div class="styles" id="styles"></div>
+
+    <h2>Result</h2>
+    <div class="stage">
+      <div class="big" id="big"></div>
+      <div class="side">
+        <label class="f">Size (longest side)
+          <select id="size">
+            <option value="64">64 px</option>
+            <option value="128">128 px</option>
+            <option value="256">256 px</option>
+            <option value="512" selected>512 px</option>
+            <option value="1024">1024 px</option>
+            <option value="orig">Same as my image (max 2048)</option>
+          </select>
+        </label>
+        <label class="f">Shape
+          <select id="ratio">
+            <option value="" selected>Keep my flag's shape</option>
+            <option value="1">1:1 (square)</option>
+            <option value="1.3333333">4:3</option>
+            <option value="1.5">3:2</option>
+            <option value="1.6666667">5:3</option>
+            <option value="2">2:1</option>
+          </select>
+        </label>
+        <label class="chk" id="roundBox"><input type="checkbox" id="round"> Rounded corners</label>
+        <label class="f" id="focusBox" hidden><span>Circle position <span id="focusDir"></span></span>
+          <input type="range" id="focus" min="0" max="100" value="50">
+        </label>
+        <button class="btn primary" id="save">Save PNG</button>
+        <button class="btn" id="copy">Copy to clipboard</button>
+        <div class="toast" id="toast"></div>
+        <div class="info" id="dims"></div>
+        <div class="inline">
+          How it looks in text
+          <p>Small <img id="i1" alt=""> · medium <img id="i2" alt=""> · big <img id="i3" alt=""></p>
+        </div>
+      </div>
+    </div>
+    <p class="priv">Everything happens inside this page on your own device. Your image is never uploaded anywhere, and the saved PNG carries no location or camera data.</p>
+  </section>
+</main>
+
+<script>
+"use strict";
+
+// ---------- Styles ----------
+// Apple's flag: one long S-curve with a slight upward tilt, lit from the middle,
+// shadowed toward the far end, thin grey edge. Measured across the flag's width
+// (left edge to right edge); TOP = where the top edge sits, LIGHT = brightness.
+const APPLE_TOP=[36.7,37.9,39.1,39.8,40.5,40.7,41.0,41.0,40.9,40.5,40.0,39.5,39.0,38.5,37.7,36.8,
+  36.0,35.3,34.5,33.7,32.8,32.1,31.4,30.8,30.4,29.8,29.3,29.2,29.1,29.2,29.5,29.9,30.6,31.4,32.6,33.8];
+const APPLE_LIGHT=[205,206,209,213,216,221,224,227,230,233,235,238,240,242,245,246,
+  248,248,248,248,248,248,248,245,241,235,230,224,218,213,210,208,212,220,220,222];
+const APPLE_H=89.6;   // flag height in the same units as APPLE_TOP
+
+// The other brands, measured the same way from their real Japan and US flag emoji.
+// top/bot: where the flag's top and bottom edges sit across its width (0-100).
+// light: the colour a white flag turns into at each spot (shadows keep their tint,
+// e.g. Samsung's blue-grey). lift: how much shine washes over darker colours there.
+const MEASURED = {
+  google:{ top:[4.7,3.5,2.3,1.4,0.7,0.2,0,0,0.2,0.5,0.8,1.2,1.7,2.3,3,3.8,4.5,5.3,6.1,6.8,7.6,8.3,8.9,9.5,10.1,10.4,10.7,11,11,10.9,10.6,9.8,9.1,8,6.7,5.5],
+    bot:[94.5,93.1,92,91,90.1,89.5,89.2,89.2,89.2,89.5,89.9,90.4,91,91.6,92.5,93.2,94.1,94.9,95.8,96.6,97.3,97.9,98.7,99.1,99.4,99.7,99.9,100,100,99.9,99.7,99.3,98.8,97.9,97,96],
+    light:"f4f4f4 f4f4f4 f5f5f5 f6f6f6 f8f8f8 fafafa fdfdfd fefefe ffffff ffffff ffffff ffffff ffffff fffefe fdfdfd fbfbfb f9f9f9 f7f7f7 f5f5f5 f4f4f4 f4f4f4 f5f5f5 f7f7f7 fafafa fdfdfd fefefe ffffff fefefe fbfbfb f7f7f7 f3f3f3 efefef ececec e7e7e7 e2e2e2 dfdfdf",
+    lift:[11,10,9,7,7,8,10,12,14,15,14,12,11,9,8,8,7,8,7,7,7,7,7,8,10,12,14,13,10,7,5,3,2,1,0,0] },
+  samsung:{ top:[6.6,4.9,3.8,2.7,1.4,1.1,0,0,0,0,0,0,0.7,1.2,1.4,2.3,2.8,2.8,4.1,4.2,5.1,5.6,6.3,6.6,6.9,6.9,6.9,6.9,6.9,6.9,6.5,5.6,4.2,2.8,2.4,1.1],
+    bot:[98.9,97.4,97.2,95.8,94.4,93.5,93.1,93.1,93.1,93.1,93.1,93.1,93.4,93.7,94.4,94.9,95.8,95.9,97.2,97.2,97.7,98.6,98.8,99.3,100,100,100,100,100,100,98.9,98.6,97.3,96.2,95.1,93.4],
+    light:"ecedf0 edeef1 f1f2f4 f4f5f7 f7f7f9 faf9fb fcfcfd fdfdfd fefefe ffffff ffffff fefdfe fdfcfc fbfafc f9f8fa f4f4f6 eff0f2 e7e9ec dde0e5 d2d7dd c9ced4 bfc4cc b4bbc3 adb5be b0b8c0 b8bfc7 c5cad2 d3d7dd dfe2e6 e9eaed f1f2f4 f7f7f9 fbfbfc fdfcfd fefefe fefefe",
+    lift:[7,7,10,14,20,22,24,25,23,22,21,20,17,15,14,13,11,10,7,5,4,2,1,0,1,3,4,7,9,11,13,15,17,18,19,19] },
+  facebook:{ top:[5.5,4,2.7,1.7,0.8,0.3,0,0,0,0.3,0.7,1.3,2,2.7,3.5,4.4,5.2,6.2,7.2,8.1,9.1,10,10.8,11.5,12.2,12.8,13,13.3,13.4,13.3,12.9,12.3,11.6,10.6,9.3,8.6],
+    bot:[92.2,90.5,89.2,88.2,87.5,86.9,86.6,86.5,86.6,86.8,87.3,87.8,88.5,89.2,90.1,90.9,91.9,92.9,93.9,94.9,95.7,96.6,97.4,98.1,98.8,99.3,99.8,100,100,99.8,99.5,99,98.1,97.1,95.8,94.5],
+    light:"e8e8ee eaeaf0 f0f1f5 f8f9fc fdfefe ffffff ffffff ffffff feffff fefeff fdfeff fdfdfe fbfbfd f7f8fb f3f3f7 eeeff3 e9eaef e4e5eb e0e0e7 dddde4 dcdce3 dcdce3 dfdfe5 e2e3e8 e8e8ed edeef2 f3f4f7 f8f9fb fcfdfe feffff ffffff ffffff feffff fefefe fdfefe fdfdfe",
+    lift:[6,7,10,15,20,23,23,23,23,21,19,16,13,10,8,6,4,3,1,0,0,0,1,2,3,5,7,10,13,17,20,20,18,16,14,14] },
+  whatsapp:{ top:[2.6,1.5,0.9,0,0,0,0,0,0,0,0.8,0.9,1.7,2.3,2.6,3.5,4.1,4.4,5.3,6.1,6.8,7,7.9,8.6,8.8,9.4,9.6,9.6,10.3,10.3,10.3,9.6,9.6,9.3,8.8,8.6],
+    bot:[91.4,91.2,90.7,90.4,90.4,89.7,89.7,89.7,90.4,90.4,90.6,91.2,91.4,92.1,93,93.2,93.9,94.7,95.6,95.9,96.5,97.4,98.2,98.3,99.1,99.2,100,100,100,100,100,100,100,99.1,98.5,97.4],
+    light:"c5c5c5 c6c6c6 c7c7c7 cacaca cdcdcd d0d0d0 d3d3d3 d6d6d6 dadada dddddd e1e1e1 e4e4e4 e6e6e6 e9e9e9 ececec ededed efefef f0f0f0 f0f0f0 f1f1f1 f2f2f2 f1f1f1 f1f1f1 f0f0f0 eeeeee ededed ebebeb e8e8e8 e5e5e5 e1e1e1 dedede d9d9d9 d4d4d4 d0d0d0 cccccc cacaca",
+    lift:[0,0,1,1,1,2,3,2,1,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,2,2,2,2,2,2,1,1,2,2,2] },
+  lg:{ top:[5.6,7.6,8.5,8.9,10,10,10,10.7,10.6,10,10,9.7,8.9,8.6,7.8,7.3,6.5,5.6,5,4.2,3.3,2.8,2.2,1.1,1.1,0,0,0,0,0,0,1.1,1.1,2.2,3.3,4.4],
+    bot:[95.6,97.8,98.2,98.9,100,100,100,100,100,100,100,98.9,98.9,97.8,97.8,96.7,95.6,95.6,94.4,93.3,93.3,92.2,91.1,91.1,91.1,90,90,90,90,90,90,90.5,91.1,92.2,93.3,94.4],
+    light:"e6e5e5 e7e5e5 e8e6e6 e9e8e8 e9e8e8 e9e8e8 e8e7e7 e7e6e6 e7e5e5 e7e5e5 e8e6e6 e9e7e7 e9e8e8 eae9e9 ebe9e9 ebeaea edebeb eeecec efeded f0efef f1f0f0 f2f1f1 f4f3f3 f5f4f4 f7f6f6 f8f7f7 f9f8f8 faf9f9 fafafa fbfafa fbfafa fbfafa faf9f9 f9f9f9 f7f7f7 f7f7f7",
+    lift:[4,3,0,0,1,1,2,4,3,3,2,2,3,3,3,3,4,5,4,4,5,6,6,9,15,21,25,25,22,17,12,7,5,5,4,4] },
+};
+const GREY=[99,99,99], NAVY=[40,45,80], LAVENDER=[60,65,110], BLACK=[0,0,0];
+
+const STYLES = [
+  { id:"ios",      name:"iOS-style",       hint:"Apple's gentle wave",
+    radius:.04, edge:"apple",
+    profile:{ top:APPLE_TOP, light:APPLE_LIGHT, h:APPLE_H } },
+  // rims: [side, thickness (share of flag height), colour, strength at the very edge]
+  { id:"google",   name:"Google-style",    hint:"Android, Gmail, YouTube",
+    radius:.04, measured:MEASURED.google,
+    rims:[["top",.033,GREY,.45],["left",.033,GREY,.45],["bottom",.03,GREY,.6],["right",.06,GREY,.6]] },
+  { id:"samsung",  name:"Samsung-style",   hint:"deep folds, blue-grey shade",
+    radius:.04, measured:MEASURED.samsung, rims:[["all",.05,NAVY,.42]] },
+  { id:"facebook", name:"Facebook-style",  hint:"tall wave, satin shine",
+    radius:.03, measured:MEASURED.facebook,
+    rims:[["all",.006,LAVENDER,.45],["bottom",.03,LAVENDER,.3]] },
+  { id:"whatsapp", name:"WhatsApp-style",  hint:"dim, with a dark outline",
+    radius:.05, measured:MEASURED.whatsapp, rims:[["all",.025,BLACK,.36]] },
+  { id:"lg",       name:"LG-style",        hint:"wave with a drop shadow",
+    radius:.03, measured:MEASURED.lg, rims:[["all",.008,BLACK,.15]],
+    shadow:{ dy:.035, blur:.04, alpha:.5 } },
+  { id:"twitter",  name:"Twitter/X-style", hint:"flat, rounded corners",
+    radius:.154 },
+  { id:"joypixels",name:"JoyPixels-style", hint:"round badge",
+    circle:true },
+  { id:"plain",    name:"Plain",           hint:"no effects",
+    radius:0 },
+];
+// Small real emoji give slightly stepped edge measurements: smooth them so edges stay clean
+const smooth=a=>a.map((v,i)=>(a[Math.max(0,i-1)]+2*v+a[Math.min(a.length-1,i+1)])/4);
+for(const st of STYLES) if(st.measured && typeof st.measured.light==="string"){
+  const p=st.measured;
+  p.light=p.light.split(" ").map(h=>[0,2,4].map(i=>parseInt(h.substr(i,2),16)));
+  for(let k=0;k<3;k++){ p.top=smooth(p.top); p.bot=smooth(p.bot); }
+}
+
+const state = { img:null, name:"flag", ar:1.5, style:STYLES[0], out:null, round:false };
+const radiusOf = st => state.round ? st.radius : 0;
+
+// ---------- Helpers ----------
+const $ = id => document.getElementById(id);
+function mk(w,h){ const c=document.createElement("canvas"); c.width=Math.max(1,Math.round(w)); c.height=Math.max(1,Math.round(h)); return c; }
+function rr(c,x,y,w,h,r){
+  r=Math.max(0,Math.min(r,w/2,h/2));
+  c.beginPath(); c.moveTo(x+r,y);
+  c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r);
+  c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath();
+}
+// Flag dimensions with the image's exact ratio for a given longest side
+function dimsFor(L){
+  const ar=state.ar;
+  return ar>=1 ? [L, Math.max(1,Math.round(L/ar))] : [Math.max(1,Math.round(L*ar)), L];
+}
+// High-quality downscale: halve repeatedly, then final draw
+const halfCache = new Map();
+function drawScaled(c,w,h){
+  let src=state.img, sw=state.srcW, sh=state.srcH, level=0;
+  while(sw>w*2 && sh>h*2){
+    level++;
+    let t=halfCache.get(level);
+    if(!t){
+      t=mk(Math.ceil(sw/2),Math.ceil(sh/2));
+      const tc=t.getContext("2d"); tc.imageSmoothingQuality="high";
+      tc.drawImage(src,0,0,t.width,t.height);
+      halfCache.set(level,t);
+    }
+    src=t; sw=t.width; sh=t.height;
+  }
+  c.imageSmoothingEnabled=true; c.imageSmoothingQuality="high";
+  c.drawImage(src,0,0,w,h);
+}
+
+// ---------- Rendering ----------
+// Builds the flag with its effects. The flag itself is exactly fw x fh;
+// the returned canvas may be larger to make room for the wave / pole.
+// Look up a measured table at t (0..1) with smooth in-between values
+function tab(a,t){
+  const f=Math.max(0,Math.min(1,t))*(a.length-1), i=Math.min(a.length-2,Math.floor(f)), u=f-i;
+  return a[i]+(a[i+1]-a[i])*u;
+}
+// The rim of the flag's own shape, r px thick (works for any outline, not just rectangles)
+function rim(src,r,color){
+  const w=src.width,h=src.height;
+  // Solid version of the shape: faint seams inside a flag (e.g. between stripes)
+  // get filled in, so only the real outline counts as an edge.
+  const sol=mk(w,h), so=sol.getContext("2d");
+  for(let i=0;i<6;i++) so.drawImage(src,0,0);
+  const er=mk(w,h), e=er.getContext("2d");
+  e.drawImage(sol,0,0);
+  e.globalCompositeOperation="destination-in";
+  const n=16;
+  for(const rr2 of [r, r/2]) for(let k=0;k<n;k++){
+    const a=k/n*2*Math.PI; e.drawImage(sol,Math.cos(a)*rr2,Math.sin(a)*rr2);
+  }
+  const band=mk(w,h), b=band.getContext("2d");
+  b.drawImage(sol,0,0);
+  b.globalCompositeOperation="destination-out"; b.drawImage(er,0,0);
+  b.globalCompositeOperation="source-in"; b.fillStyle=color; b.fillRect(0,0,w,h);
+  return band;
+}
+// Solid version of a shape, so faint seams inside a flag don't count as edges
+function solid(src){
+  const s=mk(src.width,src.height), o=s.getContext("2d");
+  for(let i=0;i<6;i++) o.drawImage(src,0,0);
+  return s;
+}
+// A band along one side of the shape (or all round it), r px deep, soft toward the inside
+function sideBand(sol,r,side,color,alpha){
+  const w=sol.width,h=sol.height;
+  const out=mk(w,h), oc=out.getContext("2d");
+  const layers=[1,.65,.4,.2], a=1-Math.pow(1-alpha,1/layers.length);
+  for(const f of layers){
+    const rr2=Math.max(.6,r*f);
+    const er=mk(w,h), e=er.getContext("2d");
+    e.drawImage(sol,0,0); e.globalCompositeOperation="destination-in";
+    if(side==="all"){
+      for(const q of [rr2,rr2/2]) for(let k=0;k<16;k++){ const ang=k/16*2*Math.PI; e.drawImage(sol,Math.cos(ang)*q,Math.sin(ang)*q); }
+    }else{
+      const [dx,dy]={top:[0,1],bottom:[0,-1],left:[1,0],right:[-1,0]}[side];
+      for(const q of [rr2,rr2/2]) e.drawImage(sol,dx*q,dy*q);
+    }
+    const band=mk(w,h), b=band.getContext("2d");
+    b.drawImage(sol,0,0);
+    b.globalCompositeOperation="destination-out"; b.drawImage(er,0,0);
+    b.globalCompositeOperation="source-in"; b.fillStyle=`rgba(${color.join(",")},${a.toFixed(3)})`; b.fillRect(0,0,w,h);
+    oc.drawImage(band,0,0);
+  }
+  return out;
+}
+// Draw an edge that follows the shape, onto c (already holding the flag)
+function drawEdge(c,flat,st,fh){
+  c.save(); c.globalCompositeOperation="source-atop";
+  if(st.rims){
+    const sol=solid(flat);
+    for(const [side,t,color,alpha] of st.rims)
+      c.drawImage(sideBand(sol,Math.max(.75,t*fh),side,color,alpha),0,0);
+  }else if(st.edge==="apple"){
+    // soft grey rim, darkest right at the edge
+    for(const [r,a] of [[.034,.10],[.017,.13],[.008,.17]])
+      c.drawImage(rim(flat,Math.max(.75,r*fh),`rgba(0,0,0,${a})`),0,0);
+  }else if(st.border){
+    c.drawImage(rim(flat,Math.max(1,st.border*Math.min(flat.width,fh)),st.borderColor),0,0);
+  }
+  c.restore();
+}
+
+function compose(st,fw,fh){
+  const m=Math.min(fw,fh);
+  const flat=mk(fw,fh), c=flat.getContext("2d");
+  rr(c,0,0,fw,fh,radiusOf(st)*m); c.save(); c.clip();
+  drawScaled(c,fw,fh);
+  c.restore();
+  drawEdge(c,flat,st,fh);                     // edges only land on the flag, never on see-through parts
+  if(st.measured) return measuredWave(st,flat,fw,fh);
+
+  if(st.profile){
+    // Apple-style: each column of the flag slides up/down along the measured curve,
+    // then gets the measured light and shadow for that spot.
+    const p=st.profile;
+    const hi=Math.max(...p.top), lo=Math.min(...p.top), mid=(hi+lo)/2;
+    const pad=Math.ceil((hi-lo)/2/p.h*fh)+1;
+    const W=fw, H=fh+pad*2;
+    const out=mk(W,H), o=out.getContext("2d");
+    for(let x=0;x<fw;x++){
+      const t=(x+.5)/fw;
+      o.drawImage(flat,x,0,1,fh,x,pad+(tab(p.top,t)-mid)/p.h*fh,1,fh);
+    }
+    o.globalCompositeOperation="source-atop";
+    const peak=Math.max(...p.light);
+    for(let x=0;x<fw;x++){
+      const lm=tab(p.light,(x+.5)/fw)/peak;          // 1 = fully lit
+      if(lm<1){ o.fillStyle=`rgba(0,0,0,${(1-lm).toFixed(3)})`; o.fillRect(x,0,1,H); }
+      const glow=Math.max(0,(lm-.92)/.08)*.12;        // lit part gets a touch brighter
+      if(glow>0){ o.fillStyle=`rgba(255,255,255,${glow.toFixed(3)})`; o.fillRect(x,0,1,H); }
+    }
+    return out;
+  }
+  return flat;
+}
+
+// Google / Samsung / Facebook / WhatsApp / LG: each column of the flag is placed
+// between that brand's measured top and bottom edge (so the flag can grow and
+// shrink like real cloth), then lit with the brand's measured light, tint and shine.
+function measuredWave(st,flat,fw,fh){
+  const p=st.measured, n=p.top.length;
+  let meanH=0; for(let i=0;i<n;i++) meanH+=(p.bot[i]-p.top[i])/n;
+  const BH=fh*100/meanH;                       // height of the whole waving area
+  const sh=st.shadow;
+  const sPad=sh?Math.ceil((sh.dy+sh.blur)*fh)+1:0;
+  const W=fw+(sh?Math.ceil(sh.blur*fh):0), H=Math.ceil(BH)+2+sPad;
+  const out=mk(W,H), o=out.getContext("2d");
+  for(let x=0;x<fw;x++){
+    const t=(x+.5)/fw, y0=tab(p.top,t)/100*BH+1, y1=tab(p.bot,t)/100*BH+1;
+    o.drawImage(flat,x,0,1,fh,x,y0,1,y1-y0);
+  }
+  // light: colour = flag colour x light, then the shine washes over it
+  const img=o.getImageData(0,0,W,H), d=img.data;
+  const lr=p.light.map(c=>c[0]), lg=p.light.map(c=>c[1]), lb=p.light.map(c=>c[2]);
+  for(let x=0;x<fw;x++){
+    const t=(x+.5)/fw, b=tab(p.lift,t)/100;
+    const a=[lr,lg,lb].map(L=>Math.max(0,Math.min(1,(tab(L,t)/255-b)/(1-b))));
+    const add=255*b, keep=1-b;
+    for(let y=0;y<H;y++){
+      const k=(y*W+x)*4; if(!d[k+3]) continue;
+      d[k]=d[k]*a[0]*keep+add; d[k+1]=d[k+1]*a[1]*keep+add; d[k+2]=d[k+2]*a[2]*keep+add;
+    }
+  }
+  o.putImageData(img,0,0);
+  if(sh){
+    // soft shadow under the flag, the same shape as the flag
+    const sil=mk(W,H), s=sil.getContext("2d");
+    s.drawImage(out,0,0); s.globalCompositeOperation="source-in"; s.fillStyle="#000"; s.fillRect(0,0,W,H);
+    const r=sh.blur*fh, steps=12;
+    o.globalCompositeOperation="destination-over";
+    o.globalAlpha=1-Math.pow(1-sh.alpha,1/(steps+1));
+    o.drawImage(sil,0,sh.dy*fh);
+    for(let k=0;k<steps;k++){
+      const ang=k/steps*2*Math.PI;
+      o.drawImage(sil,Math.cos(ang)*r*.5+r*.3,sh.dy*fh+Math.sin(ang)*r*.5);
+    }
+    o.globalAlpha=1; o.globalCompositeOperation="source-over";
+  }
+  return out;
+}
+
+// JoyPixels-style round badge: the flag fills a circle; the "Circle position"
+// slider picks which part shows (0 = left/top edge, 0.5 = middle, 1 = right/bottom edge)
+function circleBadge(L){
+  const out=mk(L,L), o=out.getContext("2d");
+  const [fw,fh]=dimsFor(Math.round(L*Math.max(state.ar,1/state.ar)));
+  const flat=mk(fw,fh); drawScaled(flat.getContext("2d"),fw,fh);
+  o.beginPath(); o.arc(L/2,L/2,L/2,0,Math.PI*2); o.clip();
+  o.imageSmoothingEnabled=true; o.imageSmoothingQuality="high";
+  const f=state.focus??.5;
+  o.drawImage(flat,(L-fw)*f,(L-fh)*f);
+  return out;
+}
+
+// Final canvas always has the image's exact aspect ratio.
+// If the style needs extra room (wave, pole), the flag shrinks to fit inside.
+// Effects are drawn at double size, then shrunk, so stripes and edges stay crisp.
+function render(st,L){
+  if(st.circle){ const c=circleBadge(L); return { canvas:c, flag:[L,L] }; }
+  const [W,H]=dimsFor(L);
+  const ss=L<=1024?2:1;
+  let Lf=L*ss, [fw,fh]=dimsFor(Lf);
+  let comp=compose(st,fw,fh);
+  const s=Math.min(W*ss/comp.width,H*ss/comp.height);
+  if(s<1){
+    Lf=Math.max(1,Math.floor(Lf*s)); [fw,fh]=dimsFor(Lf);
+    comp=compose(st,fw,fh);
+  }
+  const out=mk(W,H), o=out.getContext("2d");
+  const s2=Math.min(W/comp.width,H/comp.height,1/ss);
+  const dw=comp.width*s2, dh=comp.height*s2;
+  o.imageSmoothingEnabled=true; o.imageSmoothingQuality="high";
+  o.drawImage(comp,Math.round((W-dw)/2),Math.round((H-dh)/2),dw,dh);
+  return { canvas:out, flag:[Math.round(fw*s2),Math.round(fh*s2)] };
+}
+
+// ---------- UI ----------
+function buildCards(){
+  const box=$("styles"); box.innerHTML="";
+  for(const st of STYLES){
+    const b=document.createElement("button");
+    b.className="card"; b.type="button";
+    b.setAttribute("aria-pressed", st===state.style);
+    const th=document.createElement("div"); th.className="thumb";
+    th.appendChild(render(st,180).canvas);
+    b.append(th);
+    b.insertAdjacentHTML("beforeend",`<div class="name">${st.name}</div><div class="hint">${st.hint}</div>`);
+    b.onclick=()=>{
+      state.style=st;
+      box.querySelectorAll(".card").forEach(c=>c.setAttribute("aria-pressed",c===b));
+      update();
+    };
+    box.append(b);
+  }
+}
+function currentSize(){
+  const v=$("size").value;
+  return v==="orig" ? Math.min(2048,Math.max(state.srcW,state.srcH)) : +v;
+}
+function update(){
+  const L=currentSize();
+  const r=render(state.style,L);
+  state.out=r.canvas;
+  const big=$("big"); big.innerHTML=""; big.append(r.canvas);
+  const [W,H]=[r.canvas.width,r.canvas.height];
+  $("dims").textContent= state.style.circle
+    ? `Saved image: ${W} × ${H} px. This style is a round badge, so the sides of your flag are trimmed to fit the circle.`
+    : `Saved image: ${W} × ${H} px, `+($("ratio").value
+        ? `reshaped to ${$("ratio").selectedOptions[0].text.split(" ")[0]} (your original is ${state.srcW} × ${state.srcH}).`
+        : `the same shape as your original (${state.srcW} × ${state.srcH}).`)+
+      (r.flag[0]!==W||r.flag[1]!==H ? ` The flag inside is ${r.flag[0]} × ${r.flag[1]}, leaving see-through room for the ${state.style.shadow?"wave and shadow":"wave"}.` : "");
+  // round badge: show the position slider (unless the flag is square, nothing to move),
+  // hide the corners box (a circle has no corners)
+  const circ=!!state.style.circle;
+  $("focusBox").hidden=!circ || Math.abs(state.ar-1)<.01;
+  $("focusDir").textContent=state.ar>=1?"(left ↔ right)":"(top ↔ bottom)";
+  $("roundBox").hidden=circ;
+  const url=r.canvas.toDataURL("image/png");
+  [["i1",18],["i2",28],["i3",48]].forEach(([id,h])=>{ const im=$(id); im.src=url; im.style.height=h+"px"; });
+  $("toast").textContent="";
+}
+function fileName(){
+  return `${state.name}-${state.style.id}-${state.out.width}x${state.out.height}.png`;
+}
+$("save").onclick=()=>{
+  if(!state.out) return;
+  state.out.toBlob(b=>{
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(b); a.download=fileName();
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  },"image/png");
+};
+$("copy").onclick=async()=>{
+  try{
+    const blob=await new Promise(r=>state.out.toBlob(r,"image/png"));
+    await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);
+    $("toast").textContent="Copied!";
+  }catch(e){ $("toast").textContent="Your browser blocked copying here, use Save instead."; }
+};
+$("size").onchange=update;
+// Fixed shape: the flag is stretched to that shape, the way emoji makers fit every flag to one size
+// Circle position: the big preview follows the slider live, the style card catches up on release
+$("focus").oninput=e=>{ state.focus=e.target.value/100; update(); };
+$("focus").onchange=()=>{
+  const i=STYLES.findIndex(s=>s.circle), th=$("styles").querySelectorAll(".card .thumb")[i];
+  if(th){ th.innerHTML=""; th.append(render(STYLES[i],180).canvas); }
+};
+$("ratio").onchange=()=>{ if(!state.img) return; state.ar=+$("ratio").value||state.natAr; buildCards(); update(); };
+$("round").onchange=e=>{ state.round=e.target.checked; buildCards(); update(); };
+
+// ---------- Loading ----------
+async function load(file){
+  $("err").textContent="";
+  if(!file || !file.type.startsWith("image/")){ $("err").textContent="That doesn't look like an image."; return; }
+  const url=URL.createObjectURL(file);
+  const img=new Image();
+  img.src=url;
+  try{ await img.decode(); }
+  catch(e){ $("err").textContent="Couldn't read that image. Try a PNG or JPG (iPhone HEIC photos don't open in most browsers)."; return; }
+  let w=img.naturalWidth, h=img.naturalHeight;
+  if(!w||!h){ w=900; h=600; }                      // SVGs without a set size
+  state.img=img; state.srcW=w; state.srcH=h; state.natAr=w/h;
+  state.ar=+$("ratio").value||state.natAr;
+  state.name=(file.name||"flag").replace(/\.[^.]+$/,"").replace(/[^\w\-]+/g,"_")||"flag";
+  halfCache.clear();
+  state.focus=.5; $("focus").value=50;            // new flag: circle starts in the middle
+  buildCards(); update();
+  $("work").classList.add("on");
+}
+$("file").onchange=e=>load(e.target.files[0]);
+const drop=$("drop");
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");}));
+drop.addEventListener("drop",e=>load(e.dataTransfer.files[0]));
+window.addEventListener("dragover",e=>e.preventDefault());
+window.addEventListener("drop",e=>{ e.preventDefault(); if(e.target!==drop&&!drop.contains(e.target)) load(e.dataTransfer.files[0]); });
+window.addEventListener("paste",e=>{
+  const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith("image/"));
+  if(it) load(it.getAsFile());
+});
+</script>
+</body>
+</html>
