@@ -8,6 +8,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#161514">
+<meta name="description" content="Free flag emoji maker: turn any flag image into an emoji in the iOS, Google, Samsung, Facebook, WhatsApp, LG, Twitter/X or JoyPixels style and save it as a PNG.">
+<meta property="og:title" content="Flag Emoji Maker">
+<meta property="og:description" content="Turn any flag into an iOS, Google, Samsung, WhatsApp or Twitter/X style emoji. Free, in your browser.">
 <style>
 :root{
   --bg:#f4f1ec; --panel:#ffffff; --ink:#1d1b19; --muted:#6f6a63; --line:#e2ddd5;
@@ -41,7 +44,6 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute
 .card .thumb{height:96px;display:flex;align-items:center;justify-content:center;width:100%}
 .card canvas{max-width:100%;max-height:96px;width:auto;height:auto}
 .card .name{font-weight:600;font-size:14px;line-height:1.2}
-.card .hint{font-size:12px;color:var(--muted);line-height:1.2}
 .card[aria-pressed="true"]{border-color:var(--accent)}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}
 @media (max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
@@ -53,6 +55,8 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute
 .side{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px}
 label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
 select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.btn.small{padding:6px 10px;font-size:13px;font-weight:500}
+#roundBox{display:flex;flex-direction:column;gap:8px}
 .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 14px;cursor:pointer;border:1px solid var(--line);
   background:var(--bg);color:var(--ink)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
@@ -66,7 +70,6 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:4px 0 0}
 label.chk{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
 label.chk input{width:16px;height:16px;accent-color:var(--accent);margin:0}
 .toast{font-size:13px;color:var(--accent);min-height:1.2em}
-.priv{margin-top:28px;font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -109,7 +112,12 @@ label.chk input{width:16px;height:16px;accent-color:var(--accent);margin:0}
             <option value="2">2:1</option>
           </select>
         </label>
-        <label class="chk" id="roundBox"><input type="checkbox" id="round"> Rounded corners</label>
+        <div id="roundBox">
+          <label class="f"><span>Corner roundness <span id="cornerNote"></span></span>
+            <input type="range" id="corner" min="0" max="100" value="0">
+          </label>
+          <button class="btn small" id="realCorners" type="button">Use the real emoji's corners</button>
+        </div>
         <label class="f" id="focusBox" hidden><span>Circle position <span id="focusDir"></span></span>
           <input type="range" id="focus" min="0" max="100" value="50">
         </label>
@@ -123,7 +131,6 @@ label.chk input{width:16px;height:16px;accent-color:var(--accent);margin:0}
         </div>
       </div>
     </div>
-    <p class="priv">Everything happens inside this page on your own device. Your image is never uploaded anywhere, and the saved PNG carries no location or camera data.</p>
   </section>
 </main>
 
@@ -145,6 +152,10 @@ const APPLE_H=89.6;   // flag height in the same units as APPLE_TOP
 // light: the colour a white flag turns into at each spot (shadows keep their tint,
 // e.g. Samsung's blue-grey). lift: how much shine washes over darker colours there.
 const MEASURED = {
+  // today's Google flag: its own wave, no light or shadow at all (flat colours)
+  googleNow:{ top:[7.5,5.9,4.5,3.5,2.7,1.9,1.3,1.1,0.8,0.8,1.1,1.1,1.6,1.9,2.4,2.9,3.5,4.0,4.5,5.1,5.6,6.1,6.7,6.9,7.2,7.5,7.7,7.5,7.5,7.2,6.7,5.9,5.1,4.0,2.7,1.1],
+    bot:[98.9,97.3,96.0,94.9,94.1,93.3,92.8,92.5,92.5,92.3,92.5,92.8,93.1,93.3,93.9,94.4,94.9,95.5,96.0,96.5,97.1,97.6,98.1,98.4,98.7,98.9,99.2,99.2,98.9,98.7,98.1,97.3,96.5,95.5,94.1,92.5],
+    light:Array(36).fill("ffffff").join(" "), lift:Array(36).fill(0) },
   google:{ top:[4.7,3.5,2.3,1.4,0.7,0.2,0,0,0.2,0.5,0.8,1.2,1.7,2.3,3,3.8,4.5,5.3,6.1,6.8,7.6,8.3,8.9,9.5,10.1,10.4,10.7,11,11,10.9,10.6,9.8,9.1,8,6.7,5.5],
     bot:[94.5,93.1,92,91,90.1,89.5,89.2,89.2,89.2,89.5,89.9,90.4,91,91.6,92.5,93.2,94.1,94.9,95.8,96.6,97.3,97.9,98.7,99.1,99.4,99.7,99.9,100,100,99.9,99.7,99.3,98.8,97.9,97,96],
     light:"f4f4f4 f4f4f4 f5f5f5 f6f6f6 f8f8f8 fafafa fdfdfd fefefe ffffff ffffff ffffff ffffff ffffff fffefe fdfdfd fbfbfb f9f9f9 f7f7f7 f5f5f5 f4f4f4 f4f4f4 f5f5f5 f7f7f7 fafafa fdfdfd fefefe ffffff fefefe fbfbfb f7f7f7 f3f3f3 efefef ececec e7e7e7 e2e2e2 dfdfdf",
@@ -170,21 +181,26 @@ const GREY=[99,99,99], NAVY=[40,45,80], LAVENDER=[60,65,110], BLACK=[0,0,0];
 
 const STYLES = [
   { id:"ios",      name:"iOS-style",       hint:"Apple's gentle wave",
-    radius:.04, edge:"apple",
+    // corner size and edge shading measured from Apple's own Japan flag
+    radius:.022, rims:[["top",.13,.030,2,BLACK],["bottom",.46,.048,2,BLACK],["left",.30,.037,2,BLACK],["right",.25,.034,2,BLACK]],
     profile:{ top:APPLE_TOP, light:APPLE_LIGHT, h:APPLE_H } },
-  // rims: [side, thickness (share of flag height), colour, strength at the very edge]
-  { id:"google",   name:"Google-style",    hint:"Android, Gmail, YouTube",
-    radius:.04, measured:MEASURED.google,
-    rims:[["top",.033,GREY,.45],["left",.033,GREY,.45],["bottom",.03,GREY,.6],["right",.06,GREY,.6]] },
+  // rims: smooth shading along the edge of the flag's own shape:
+  // [side, strength at the very edge, how far in it fades (share of flag height), fall-off shape, colour]
+  { id:"google",   name:"Google-style",    hint:"today's look: flat, thin outline",
+    radius:.008, measured:MEASURED.googleNow, rims:[["all",1,.0134,8,[196,196,196]]] },
+  { id:"google-classic", name:"Google-style (classic)", hint:"the older shaded wave",
+    radius:.012, measured:MEASURED.google,
+    rims:[["top",.45,.018,2,GREY],["left",.45,.018,2,GREY],["bottom",.6,.0165,2,GREY],["right",.6,.033,2,GREY]] },
   { id:"samsung",  name:"Samsung-style",   hint:"deep folds, blue-grey shade",
-    radius:.04, measured:MEASURED.samsung, rims:[["all",.05,NAVY,.42]] },
+    radius:.03, measured:MEASURED.samsung,
+    rims:[["top",.40,.015,1,NAVY],["bottom",.48,.0225,1,NAVY],["left",.50,.029,1,NAVY],["right",.45,.0225,1,NAVY]] },
   { id:"facebook", name:"Facebook-style",  hint:"tall wave, satin shine",
     radius:.03, measured:MEASURED.facebook,
-    rims:[["all",.006,LAVENDER,.45],["bottom",.03,LAVENDER,.3]] },
+    rims:[["all",.45,.0033,2,LAVENDER],["bottom",.3,.0165,2,LAVENDER]] },
   { id:"whatsapp", name:"WhatsApp-style",  hint:"dim, with a dark outline",
-    radius:.05, measured:MEASURED.whatsapp, rims:[["all",.025,BLACK,.36]] },
+    radius:.04, measured:MEASURED.whatsapp, rims:[["all",.30,.011,2,BLACK]] },
   { id:"lg",       name:"LG-style",        hint:"wave with a drop shadow",
-    radius:.03, measured:MEASURED.lg, rims:[["all",.008,BLACK,.15]],
+    radius:.03, measured:MEASURED.lg, rims:[["all",.15,.0044,2,BLACK]],
     shadow:{ dy:.035, blur:.04, alpha:.5 } },
   { id:"twitter",  name:"Twitter/X-style", hint:"flat, rounded corners",
     radius:.154 },
@@ -202,7 +218,11 @@ for(const st of STYLES) if(st.measured && typeof st.measured.light==="string"){
 }
 
 const state = { img:null, name:"flag", ar:1.5, style:STYLES[0], out:null, round:false };
-const radiusOf = st => state.round ? st.radius : 0;
+// Corners: "auto" = square, except Twitter/X which always has its real rounded corners;
+// "real" = every style gets its real emoji's corners; "custom" = the slider, on every style
+state.cornerMode="auto"; state.corner=0;
+const radiusOf = st => state.cornerMode==="custom" ? state.corner
+  : state.cornerMode==="real" || st.id==="twitter" ? (st.radius||0) : 0;
 
 // ---------- Helpers ----------
 const $ = id => document.getElementById(id);
@@ -242,73 +262,45 @@ function drawScaled(c,w,h){
 // the returned canvas may be larger to make room for the wave / pole.
 // Look up a measured table at t (0..1) with smooth in-between values
 function tab(a,t){
-  const f=Math.max(0,Math.min(1,t))*(a.length-1), i=Math.min(a.length-2,Math.floor(f)), u=f-i;
-  return a[i]+(a[i+1]-a[i])*u;
+  const n=a.length, f=Math.max(0,Math.min(1,t))*(n-1), i=Math.min(n-2,Math.floor(f)), u=f-i;
+  const p0=a[Math.max(0,i-1)], p1=a[i], p2=a[i+1], p3=a[Math.min(n-1,i+2)];
+  return p1+.5*u*(p2-p0+u*(2*p0-5*p1+4*p2-p3+u*(3*(p1-p2)+p3-p0)));
 }
-// The rim of the flag's own shape, r px thick (works for any outline, not just rectangles)
-function rim(src,r,color){
-  const w=src.width,h=src.height;
-  // Solid version of the shape: faint seams inside a flag (e.g. between stripes)
-  // get filled in, so only the real outline counts as an edge.
-  const sol=mk(w,h), so=sol.getContext("2d");
-  for(let i=0;i<6;i++) so.drawImage(src,0,0);
-  const er=mk(w,h), e=er.getContext("2d");
-  e.drawImage(sol,0,0);
-  e.globalCompositeOperation="destination-in";
-  const n=16;
-  for(const rr2 of [r, r/2]) for(let k=0;k<n;k++){
-    const a=k/n*2*Math.PI; e.drawImage(sol,Math.cos(a)*rr2,Math.sin(a)*rr2);
-  }
-  const band=mk(w,h), b=band.getContext("2d");
-  b.drawImage(sol,0,0);
-  b.globalCompositeOperation="destination-out"; b.drawImage(er,0,0);
-  b.globalCompositeOperation="source-in"; b.fillStyle=color; b.fillRect(0,0,w,h);
-  return band;
-}
-// Solid version of a shape, so faint seams inside a flag don't count as edges
-function solid(src){
-  const s=mk(src.width,src.height), o=s.getContext("2d");
-  for(let i=0;i<6;i++) o.drawImage(src,0,0);
-  return s;
-}
-// A band along one side of the shape (or all round it), r px deep, soft toward the inside
-function sideBand(sol,r,side,color,alpha){
-  const w=sol.width,h=sol.height;
-  const out=mk(w,h), oc=out.getContext("2d");
-  const layers=[1,.65,.4,.2], a=1-Math.pow(1-alpha,1/layers.length);
-  for(const f of layers){
-    const rr2=Math.max(.6,r*f);
-    const er=mk(w,h), e=er.getContext("2d");
-    e.drawImage(sol,0,0); e.globalCompositeOperation="destination-in";
-    if(side==="all"){
-      for(const q of [rr2,rr2/2]) for(let k=0;k<16;k++){ const ang=k/16*2*Math.PI; e.drawImage(sol,Math.cos(ang)*q,Math.sin(ang)*q); }
-    }else{
-      const [dx,dy]={top:[0,1],bottom:[0,-1],left:[1,0],right:[-1,0]}[side];
-      for(const q of [rr2,rr2/2]) e.drawImage(sol,dx*q,dy*q);
-    }
-    const band=mk(w,h), b=band.getContext("2d");
-    b.drawImage(sol,0,0);
-    b.globalCompositeOperation="destination-out"; b.drawImage(er,0,0);
-    b.globalCompositeOperation="source-in"; b.fillStyle=`rgba(${color.join(",")},${a.toFixed(3)})`; b.fillRect(0,0,w,h);
-    oc.drawImage(band,0,0);
-  }
-  return out;
-}
-// Draw an edge that follows the shape, onto c (already holding the flag)
+// Shading along the flag's edges, following its own outline (any shape, not just
+// rectangles). For every pixel we count how far it is from the edge on each side,
+// and the shade fades smoothly from the edge inward: no rings, no steps.
 function drawEdge(c,flat,st,fh){
-  c.save(); c.globalCompositeOperation="source-atop";
-  if(st.rims){
-    const sol=solid(flat);
-    for(const [side,t,color,alpha] of st.rims)
-      c.drawImage(sideBand(sol,Math.max(.75,t*fh),side,color,alpha),0,0);
-  }else if(st.edge==="apple"){
-    // soft grey rim, darkest right at the edge
-    for(const [r,a] of [[.034,.10],[.017,.13],[.008,.17]])
-      c.drawImage(rim(flat,Math.max(.75,r*fh),`rgba(0,0,0,${a})`),0,0);
-  }else if(st.border){
-    c.drawImage(rim(flat,Math.max(1,st.border*Math.min(flat.width,fh)),st.borderColor),0,0);
+  if(!st.rims) return;
+  const w=flat.width,h=flat.height;
+  const src=c.getImageData(0,0,w,h), d=src.data, N=w*h;
+  const inside=new Uint8Array(N); for(let k=0;k<N;k++) inside[k]=d[k*4+3]>=128?1:0;
+  const dist={};
+  const need=new Set(st.rims.flatMap(r=>r[0]==="all"?["top","bottom","left","right"]:[r[0]]));
+  for(const side of need){
+    const D=new Float32Array(N); dist[side]=D;
+    if(side==="top"||side==="bottom"){
+      for(let x=0;x<w;x++){ let run=0;
+        for(let j=0;j<h;j++){ const y=side==="top"?j:h-1-j, k=y*w+x;
+          run=inside[k]?run+1:0; D[k]=run-1; } }
+    }else{
+      for(let y=0;y<h;y++){ let run=0;
+        for(let j=0;j<w;j++){ const x=side==="left"?j:w-1-j, k=y*w+x;
+          run=inside[k]?run+1:0; D[k]=run-1; } }
+    }
   }
-  c.restore();
+  for(const [side,A,sz,p,col] of st.rims){
+    const s=Math.max(.5,sz*fh);
+    for(let k=0;k<N;k++){
+      if(!d[k*4+3]) continue;
+      const q=side==="all"?Math.min(dist.top[k],dist.bottom[k],dist.left[k],dist.right[k]):dist[side][k];
+      if(q<0) continue;
+      const a=A*Math.exp(-Math.pow(q/s,p));
+      if(a<.002) continue;
+      const i=k*4;
+      d[i]+=(col[0]-d[i])*a; d[i+1]+=(col[1]-d[i+1])*a; d[i+2]+=(col[2]-d[i+2])*a;
+    }
+  }
+  c.putImageData(src,0,0);
 }
 
 function compose(st,fw,fh){
@@ -377,15 +369,12 @@ function measuredWave(st,flat,fw,fh){
     // soft shadow under the flag, the same shape as the flag
     const sil=mk(W,H), s=sil.getContext("2d");
     s.drawImage(out,0,0); s.globalCompositeOperation="source-in"; s.fillStyle="#000"; s.fillRect(0,0,W,H);
-    const r=sh.blur*fh, steps=12;
-    o.globalCompositeOperation="destination-over";
-    o.globalAlpha=1-Math.pow(1-sh.alpha,1/(steps+1));
-    o.drawImage(sil,0,sh.dy*fh);
-    for(let k=0;k<steps;k++){
-      const ang=k/steps*2*Math.PI;
-      o.drawImage(sil,Math.cos(ang)*r*.5+r*.3,sh.dy*fh+Math.sin(ang)*r*.5);
-    }
-    o.globalAlpha=1; o.globalCompositeOperation="source-over";
+    const r=sh.blur*fh;
+    o.save(); o.globalCompositeOperation="destination-over";
+    o.shadowColor=`rgba(0,0,0,${sh.alpha})`; o.shadowBlur=r;
+    o.shadowOffsetX=W*2+r*.3; o.shadowOffsetY=sh.dy*fh;   // draw the shape off-canvas, keep only its shadow
+    o.drawImage(sil,-W*2,0);
+    o.restore();
   }
   return out;
 }
@@ -413,16 +402,17 @@ function render(st,L){
   let Lf=L*ss, [fw,fh]=dimsFor(Lf);
   let comp=compose(st,fw,fh);
   const s=Math.min(W*ss/comp.width,H*ss/comp.height);
-  if(s<1){
+  const flat=comp.width===fw && comp.height===fh;    // no wave or shadow: fills the picture exactly
+  if(s<1 && !flat){
     Lf=Math.max(1,Math.floor(Lf*s)); [fw,fh]=dimsFor(Lf);
     comp=compose(st,fw,fh);
   }
   const out=mk(W,H), o=out.getContext("2d");
   const s2=Math.min(W/comp.width,H/comp.height,1/ss);
-  const dw=comp.width*s2, dh=comp.height*s2;
+  const dw=flat?W:comp.width*s2, dh=flat?H:comp.height*s2;
   o.imageSmoothingEnabled=true; o.imageSmoothingQuality="high";
   o.drawImage(comp,Math.round((W-dw)/2),Math.round((H-dh)/2),dw,dh);
-  return { canvas:out, flag:[Math.round(fw*s2),Math.round(fh*s2)] };
+  return { canvas:out, flag:flat?[W,H]:[Math.round(fw*s2),Math.round(fh*s2)] };
 }
 
 // ---------- UI ----------
@@ -435,7 +425,7 @@ function buildCards(){
     const th=document.createElement("div"); th.className="thumb";
     th.appendChild(render(st,180).canvas);
     b.append(th);
-    b.insertAdjacentHTML("beforeend",`<div class="name">${st.name}</div><div class="hint">${st.hint}</div>`);
+    b.insertAdjacentHTML("beforeend",`<div class="name">${st.name}</div>`);
     b.onclick=()=>{
       state.style=st;
       box.querySelectorAll(".card").forEach(c=>c.setAttribute("aria-pressed",c===b));
@@ -466,6 +456,10 @@ function update(){
   $("focusBox").hidden=!circ || Math.abs(state.ar-1)<.01;
   $("focusDir").textContent=state.ar>=1?"(left ↔ right)":"(top ↔ bottom)";
   $("roundBox").hidden=circ;
+  if(state.cornerMode!=="custom") $("corner").value=Math.round(radiusOf(state.style)*200);
+  $("cornerNote").textContent = state.cornerMode==="custom" ? "(your own, on every style)"
+    : radiusOf(state.style)>0 ? "(like the real emoji)" : "(square)";
+  $("realCorners").textContent = state.cornerMode==="auto" ? "Use the real emoji's corners" : "Back to the default corners";
   const url=r.canvas.toDataURL("image/png");
   [["i1",18],["i2",28],["i3",48]].forEach(([id,h])=>{ const im=$(id); im.src=url; im.style.height=h+"px"; });
   $("toast").textContent="";
@@ -498,7 +492,10 @@ $("focus").onchange=()=>{
   if(th){ th.innerHTML=""; th.append(render(STYLES[i],180).canvas); }
 };
 $("ratio").onchange=()=>{ if(!state.img) return; state.ar=+$("ratio").value||state.natAr; buildCards(); update(); };
-$("round").onchange=e=>{ state.round=e.target.checked; buildCards(); update(); };
+// Corner slider: the big preview follows live, the style cards catch up on release
+$("corner").oninput=e=>{ state.cornerMode="custom"; state.corner=e.target.value/200; update(); };
+$("corner").onchange=()=>buildCards();
+$("realCorners").onclick=()=>{ state.cornerMode = state.cornerMode==="auto" ? "real" : "auto"; buildCards(); update(); };
 
 // ---------- Loading ----------
 async function load(file){
