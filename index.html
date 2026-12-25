@@ -153,9 +153,9 @@ const APPLE_H=89.6;   // flag height in the same units as APPLE_TOP
 // e.g. Samsung's blue-grey). lift: how much shine washes over darker colours there.
 const MEASURED = {
   // today's Google flag: its own wave, no light or shadow at all (flat colours)
-  googleNow:{ top:[7.5,5.9,4.5,3.5,2.7,1.9,1.3,1.1,0.8,0.8,1.1,1.1,1.6,1.9,2.4,2.9,3.5,4.0,4.5,5.1,5.6,6.1,6.7,6.9,7.2,7.5,7.7,7.5,7.5,7.2,6.7,5.9,5.1,4.0,2.7,1.1],
-    bot:[98.9,97.3,96.0,94.9,94.1,93.3,92.8,92.5,92.5,92.3,92.5,92.8,93.1,93.3,93.9,94.4,94.9,95.5,96.0,96.5,97.1,97.6,98.1,98.4,98.7,98.9,99.2,99.2,98.9,98.7,98.1,97.3,96.5,95.5,94.1,92.5],
-    light:Array(36).fill("ffffff").join(" "), lift:Array(36).fill(0) },
+  googleNow:{ top:[6.7,5.1,3.7,2.8,1.8,1.2,0.7,0.2,0.0,0.0,0.2,0.5,0.7,1.2,1.6,2.1,2.5,3.2,3.7,4.4,4.8,5.3,5.8,6.2,6.5,6.7,6.9,6.9,6.7,6.5,5.8,5.1,4.2,3.2,1.8,0.2],
+    bot:[99.8,98.2,96.8,95.8,94.9,94.2,93.8,93.3,93.1,93.1,93.3,93.5,93.8,94.2,94.7,95.2,95.6,96.3,96.8,97.5,97.9,98.4,98.8,99.3,99.5,99.8,100.0,100.0,99.8,99.3,98.8,98.2,97.5,96.3,94.9,93.3],
+    light:Array(36).fill("ffffff").join(" "), lift:Array(36).fill(0), raw:true },   // measured from a big, clean picture: only a light smoothing
   google:{ top:[4.7,3.5,2.3,1.4,0.7,0.2,0,0,0.2,0.5,0.8,1.2,1.7,2.3,3,3.8,4.5,5.3,6.1,6.8,7.6,8.3,8.9,9.5,10.1,10.4,10.7,11,11,10.9,10.6,9.8,9.1,8,6.7,5.5],
     bot:[94.5,93.1,92,91,90.1,89.5,89.2,89.2,89.2,89.5,89.9,90.4,91,91.6,92.5,93.2,94.1,94.9,95.8,96.6,97.3,97.9,98.7,99.1,99.4,99.7,99.9,100,100,99.9,99.7,99.3,98.8,97.9,97,96],
     light:"f4f4f4 f4f4f4 f5f5f5 f6f6f6 f8f8f8 fafafa fdfdfd fefefe ffffff ffffff ffffff ffffff ffffff fffefe fdfdfd fbfbfb f9f9f9 f7f7f7 f5f5f5 f4f4f4 f4f4f4 f5f5f5 f7f7f7 fafafa fdfdfd fefefe ffffff fefefe fbfbfb f7f7f7 f3f3f3 efefef ececec e7e7e7 e2e2e2 dfdfdf",
@@ -185,9 +185,11 @@ const STYLES = [
     radius:.022, rims:[["top",.13,.030,2,BLACK],["bottom",.46,.048,2,BLACK],["left",.30,.037,2,BLACK],["right",.25,.034,2,BLACK]],
     profile:{ top:APPLE_TOP, light:APPLE_LIGHT, h:APPLE_H } },
   // rims: smooth shading along the edge of the flag's own shape:
-  // [side, strength at the very edge, how far in it fades (share of flag height), fall-off shape, colour]
+  // [side, strength at the very edge, how far in it fades (share of flag height), fall-off shape,
+  //  colour to blend toward, or {mul,add} = a darker shade of the flag's own colour]
   { id:"google",   name:"Google-style",    hint:"today's look: flat, thin outline",
-    radius:.008, measured:MEASURED.googleNow, rims:[["all",1,.0134,8,[196,196,196]]] },
+    // sharp square corners; outline = the flag's own colours, darker (measured from Google's newer flags)
+    radius:0, measured:MEASURED.googleNow, rims:[["all",1,.0484,40,{mul:.81,add:5}]] },
   { id:"google-classic", name:"Google-style (classic)", hint:"the older shaded wave",
     radius:.012, measured:MEASURED.google,
     rims:[["top",.45,.018,2,GREY],["left",.45,.018,2,GREY],["bottom",.6,.0165,2,GREY],["right",.6,.033,2,GREY]] },
@@ -214,7 +216,7 @@ const smooth=a=>a.map((v,i)=>(a[Math.max(0,i-1)]+2*v+a[Math.min(a.length-1,i+1)]
 for(const st of STYLES) if(st.measured && typeof st.measured.light==="string"){
   const p=st.measured;
   p.light=p.light.split(" ").map(h=>[0,2,4].map(i=>parseInt(h.substr(i,2),16)));
-  for(let k=0;k<3;k++){ p.top=smooth(p.top); p.bot=smooth(p.bot); }
+  for(let k=0;k<(p.raw?1:3);k++){ p.top=smooth(p.top); p.bot=smooth(p.bot); }
 }
 
 const state = { img:null, name:"flag", ar:1.5, style:STYLES[0], out:null, round:false };
@@ -297,7 +299,8 @@ function drawEdge(c,flat,st,fh){
       const a=A*Math.exp(-Math.pow(q/s,p));
       if(a<.002) continue;
       const i=k*4;
-      d[i]+=(col[0]-d[i])*a; d[i+1]+=(col[1]-d[i+1])*a; d[i+2]+=(col[2]-d[i+2])*a;
+      if(col.mul!==undefined){ const m=1-(1-col.mul)*a, ad=col.add*a; d[i]=d[i]*m+ad; d[i+1]=d[i+1]*m+ad; d[i+2]=d[i+2]*m+ad; }
+      else{ d[i]+=(col[0]-d[i])*a; d[i+1]+=(col[1]-d[i+1])*a; d[i+2]+=(col[2]-d[i+2])*a; }
     }
   }
   c.putImageData(src,0,0);
